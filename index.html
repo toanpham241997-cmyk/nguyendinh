@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyen Dinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #2563eb;
+      --blue2:       #3b82f6;
+      --blue3:       #60a5fa;
+      --blue4:       #93c5fd;
+      --indigo:      #4f46e5;
+      --cyan:        #06b6d4;
+      --cyan2:       #22d3ee;
+      --dark:        #050b18;
+      --dark2:       #080f22;
+      --dark3:       #0c1530;
+      --card-bg:     rgba(10,20,55,0.7);
+      --glass:       rgba(255,255,255,0.04);
+      --border:      rgba(59,130,246,0.22);
+      --border2:     rgba(59,130,246,0.45);
+      --text:        #e8f0fe;
+      --muted:       rgba(200,215,255,0.6);
+      --muted2:      rgba(200,215,255,0.38);
+      --glow-blue:   rgba(37,99,235,0.55);
+      --glow-cyan:   rgba(6,182,212,0.4);
+      --grad-main:   linear-gradient(135deg,#2563eb,#4f46e5,#06b6d4);
+      --grad-btn:    linear-gradient(135deg,#2563eb,#4f46e5);
+      --grad-btn2:   linear-gradient(135deg,#0891b2,#2563eb);
+      --grad-btn3:   linear-gradient(135deg,#7c3aed,#2563eb);
+      --r:           14px;
+      --r-lg:        22px;
+      --r-xl:        30px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    ::selection { background: rgba(59,130,246,.35); color: #fff; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      background: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ━━━━━━ AURORA BACKGROUND ━━━━━━ */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .28;
+      animation: auroraFloat 14s ease-in-out infinite;
+    }
+    .aurora-blob.a { width: 700px; height: 700px; top: -200px; left: -150px; background: radial-gradient(circle, #2563eb, #4f46e5); animation-delay: 0s; }
+    .aurora-blob.b { width: 500px; height: 500px; top: 10%; right: -150px; background: radial-gradient(circle, #06b6d4, #2563eb); animation-delay: -4s; }
+    .aurora-blob.c { width: 600px; height: 600px; bottom: -200px; left: 20%; background: radial-gradient(circle, #4f46e5, #0891b2); animation-delay: -8s; }
+    .aurora-blob.d { width: 350px; height: 350px; bottom: 15%; right: 5%; background: radial-gradient(circle, #7c3aed, #2563eb); animation-delay: -3s; }
+
+    /* ━━━━━━ CANVAS PARTICLES ━━━━━━ */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ━━━━━━ SCAN LINES ━━━━━━ */
+    .scan-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 3px,
+        rgba(0,0,0,.04) 3px, rgba(0,0,0,.04) 4px
+      );
+    }
+
+    /* ━━━━━━ LAYOUT ━━━━━━ */
+    .wrap {
+      position: relative;
+      z-index: 3;
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 20px 0 70px;
+    }
+
+    /* ━━━━━━ HEADER ━━━━━━ */
+    .header {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(8,15,34,.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 32px rgba(0,0,0,.5), 0 0 50px rgba(37,99,235,.08);
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+
+    .brand-avatar {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      background: rgba(37,99,235,.15);
+      border: 1.5px solid var(--border2);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(37,99,235,.25);
+      overflow: hidden;
+    }
+    .brand-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 800;
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% 200%;
+      animation: gradShift 6s linear infinite;
+    }
+    .brand-tag {
+      font-size: 11px;
+      color: var(--muted2);
+      font-weight: 500;
+      letter-spacing: .5px;
+      margin-top: 1px;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 10px; }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-badge.online {
+      background: rgba(16,185,129,.1);
+      border: 1px solid rgba(16,185,129,.3);
+      color: #34d399;
+    }
+    .pill-badge.online::before {
+      content: '';
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .menu-btn {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: rgba(37,99,235,.08);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all .25s;
+      color: var(--blue3);
+      font-size: 18px;
+    }
+    .menu-btn:hover {
+      background: rgba(37,99,235,.18);
+      border-color: var(--border2);
+      box-shadow: 0 0 24px rgba(37,99,235,.3);
+      transform: scale(1.06);
+    }
+
+    /* ━━━━━━ DROPDOWN MENU ━━━━━━ */
+    .menu-wrap { position: relative; }
+
+    .menu-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 240px;
+      background: var(--dark2);
+      border: 1.5px solid var(--border2);
+      border-radius: var(--r-lg);
+      padding: 10px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 50px rgba(37,99,235,.15);
+      animation: dropDown .28s cubic-bezier(.16,1,.3,1);
+      z-index: 200;
+    }
+    .menu-panel.show { display: block; }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 11px;
+      padding: 11px 14px;
+      transition: all .2s;
+      margin-bottom: 3px;
+      border: 1px solid transparent;
+    }
+    .menu-item:last-child { margin-bottom: 0; }
+    .menu-item:hover {
+      background: rgba(37,99,235,.12);
+      border-color: var(--border);
+      color: var(--blue3);
+      padding-left: 18px;
+    }
+    .menu-item i {
+      width: 30px; height: 30px;
+      border-radius: 9px;
+      background: rgba(37,99,235,.12);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      color: var(--blue3);
+    }
+
+    /* ━━━━━━ WELCOME OVERLAY ━━━━━━ */
+    #welcomeOverlay {
+      position: fixed; inset: 0;
+      background: rgba(2,6,23,.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    #welcomeOverlay.show { display: flex; }
+
+    .modal {
+      width: min(680px, 100%);
+      background: var(--dark2);
+      border: 1.5px solid var(--border2);
+      border-radius: var(--r-xl);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(37,99,235,.25), 0 40px 100px rgba(0,0,0,.7);
+      animation: modalIn .55s cubic-bezier(.16,1,.3,1);
+    }
+
+    .modal-top-line {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: var(--grad-main);
+      box-shadow: 0 0 20px var(--glow-blue);
+    }
+
+    .modal-glow-tl, .modal-glow-br {
+      position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .modal-glow-tl { width: 300px; height: 300px; top: -120px; right: -80px; background: radial-gradient(circle, rgba(37,99,235,.18), transparent 70%); animation: glowPulse 5s ease-in-out infinite; }
+    .modal-glow-br { width: 250px; height: 250px; bottom: -100px; left: -60px; background: radial-gradient(circle, rgba(6,182,212,.15), transparent 70%); animation: glowPulse 6s ease-in-out infinite reverse; }
+
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 16px; margin-bottom: 18px; position: relative; z-index: 1;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 800;
+      line-height: 1.25;
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% 200%;
+      animation: gradShift 5s linear infinite;
+    }
+
+    .modal-close {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border2);
+      background: rgba(37,99,235,.1);
+      color: var(--blue3);
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: all .2s;
+    }
+    .modal-close:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .modal-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--muted);
+      position: relative; z-index: 1;
+      margin-bottom: 22px;
+    }
+    .modal-body strong { color: var(--blue3); font-weight: 700; }
+    .modal-body .acc { color: #fbbf24; font-weight: 700; }
+    .modal-body .grn { color: #34d399; font-weight: 700; }
+
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; z-index: 1; }
+
+    .gbtn {
+      min-height: 52px;
+      border-radius: var(--r);
+      border: none;
+      color: white;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: transform .2s, filter .2s, box-shadow .2s;
+    }
+    .gbtn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .gbtn.fb { background: linear-gradient(135deg, #1877f2, #4299e1); box-shadow: 0 5px 20px rgba(24,119,242,.35); }
+    .gbtn.zl { background: linear-gradient(135deg, #0068ff, #06b6d4); box-shadow: 0 5px 20px rgba(0,104,255,.35); }
+    .gbtn.close-1h { background: rgba(255,255,255,.07); border: 1.5px solid var(--border); font-weight: 600; }
+    .gbtn.close-now { background: var(--grad-main); background-size: 200%; box-shadow: 0 5px 20px rgba(37,99,235,.4); }
+
+    /* ━━━━━━ TICKER ━━━━━━ */
+    .ticker-bar {
+      margin-top: 20px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(37,99,235,.06);
+      border: 1px solid var(--border);
+      padding: 9px 0;
+    }
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: tickerMove 30s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 28px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue4);
+      letter-spacing: .4px;
+    }
+    .ticker-item i { color: var(--cyan2); font-size: 10px; }
+
+    /* ━━━━━━ HERO ━━━━━━ */
+    .hero {
+      margin-top: 22px;
+      padding: 40px;
+      border-radius: var(--r-xl);
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 50px rgba(37,99,235,.06);
+    }
+
+    .hero-line {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue2), var(--cyan), transparent);
+      animation: shimmer 4s linear infinite;
+      background-size: 200% 100%;
+    }
+
+    .hero-glow-a { position: absolute; width: 400px; height: 400px; top: -150px; right: -100px; border-radius: 50%; background: radial-gradient(circle, rgba(37,99,235,.1), transparent 70%); animation: floatSlow 10s ease-in-out infinite; pointer-events: none; }
+    .hero-glow-b { position: absolute; width: 300px; height: 300px; bottom: -120px; left: -80px; border-radius: 50%; background: radial-gradient(circle, rgba(6,182,212,.08), transparent 70%); animation: floatSlow 12s ease-in-out infinite reverse; pointer-events: none; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(37,99,235,.12);
+      border: 1px solid var(--border2);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue3);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--cyan2);
+      box-shadow: 0 0 8px var(--cyan2);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-top: 18px;
+      color: var(--text);
+      position: relative; z-index: 1;
+    }
+    .hero-title span {
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% 200%;
+      animation: gradShift 5s linear infinite;
+    }
+
+    .hero-text {
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 800px;
+      position: relative; z-index: 1;
+    }
+    .hero-text em { font-style: normal; font-weight: 700; }
+    .hero-text .t1 { color: var(--blue3); }
+    .hero-text .t2 { color: #fbbf24; }
+    .hero-text .t3 { color: #34d399; }
+    .hero-text .t4 { color: var(--cyan2); }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+      position: relative; z-index: 1;
+    }
+
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      border-radius: var(--r);
+      background: rgba(255,255,255,.04);
+      border: 1.5px solid var(--border);
+      transition: all .3s;
+    }
+    .stat-card:hover {
+      border-color: var(--border2);
+      background: rgba(37,99,235,.1);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(37,99,235,.15);
+    }
+    .stat-icon {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      background: rgba(37,99,235,.15);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      color: var(--blue3);
+      flex-shrink: 0;
+    }
+    .stat-val { font-size: 15px; font-weight: 800; color: var(--text); }
+    .stat-label { font-size: 11px; color: var(--muted2); margin-top: 1px; }
+
+    /* ━━━━━━ SECTION TITLE ━━━━━━ */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 44px;
+      margin-bottom: 6px;
+    }
+    .section-label-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+    .section-label-line.right { background: linear-gradient(270deg, var(--border), transparent); }
+    .section-label-text {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--blue3);
+      white-space: nowrap;
+    }
+
+    /* ━━━━━━ CARDS ━━━━━━ */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-xl);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 30px rgba(0,0,0,.4);
+      transition: transform .3s ease, border-color .3s, box-shadow .3s;
+      animation: fadeUp .6s ease both;
+    }
+    .card:nth-child(1) { animation-delay: .1s; }
+    .card:nth-child(2) { animation-delay: .2s; }
+    .card:nth-child(3) { animation-delay: .3s; }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--border2);
+      box-shadow: 0 24px 70px rgba(0,0,0,.5), 0 0 50px rgba(37,99,235,.2);
+    }
+
+    .card-top-line {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: var(--grad-main);
+      background-size: 200% 200%;
+      animation: gradShift 5s linear infinite;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .card:hover .card-top-line { opacity: 1; }
+
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img {
+      width: 100%; aspect-ratio: 16/10;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .card:hover .card-img { transform: scale(1.06); }
+
+    .card-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 30%, rgba(5,11,24,.9));
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border2);
+      color: var(--blue3);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(37,99,235,.1);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue4);
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      line-height: 1.78;
+      color: var(--muted);
+      flex: 1;
+    }
+    .card-desc .c1 { color: var(--blue3); font-weight: 700; }
+    .card-desc .c2 { color: #fbbf24; font-weight: 700; }
+    .card-desc .c3 { color: #34d399; font-weight: 700; }
+
+    /* ━━━━━━ BUTTONS ━━━━━━ */
+    .btn-download {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: var(--r);
+      cursor: pointer;
+      color: white;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-download.v1 { background: var(--grad-btn);  box-shadow: 0 6px 24px rgba(37,99,235,.45); }
+    .btn-download.v2 { background: var(--grad-btn2); box-shadow: 0 6px 24px rgba(8,145,178,.45); }
+    .btn-download.v3 { background: var(--grad-btn3); box-shadow: 0 6px 24px rgba(124,58,237,.45); }
+
+    .btn-download::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -70%; width: 50%; height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.13), transparent);
+      transform: skewX(-20deg);
+      transition: left .55s;
+    }
+    .btn-download:hover::before { left: 130%; }
+    .btn-download:hover { transform: translateY(-3px); }
+    .btn-download.v1:hover { box-shadow: 0 12px 35px rgba(37,99,235,.55); }
+    .btn-download.v2:hover { box-shadow: 0 12px 35px rgba(8,145,178,.55); }
+    .btn-download.v3:hover { box-shadow: 0 12px 35px rgba(124,58,237,.55); }
+
+    .btn-content, .btn-loading {
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-loading { display: none; }
+    .btn-download.loading .btn-content { display: none; }
+    .btn-download.loading .btn-loading { display: inline-flex; }
+    .btn-download.loading { pointer-events: none; opacity: .82; }
+
+    .spinner {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.28);
+      border-top-color: #fff;
+      animation: spin .8s linear infinite;
+    }
+
+    /* ━━━━━━ FOOTER ━━━━━━ */
+    .footer {
+      margin-top: 52px;
+      padding: 36px;
+      border-radius: var(--r-xl);
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+    .footer::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0; height: 2px;
+      background: var(--grad-main);
+      background-size: 200% 200%;
+      animation: gradShift 5s linear infinite;
+    }
+    .footer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 800;
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% 200%;
+      animation: gradShift 5s linear infinite;
+      margin-bottom: 10px;
+    }
+    .footer-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto 20px;
+    }
+    .footer-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background: rgba(37,99,235,.12);
+      border: 1.5px solid var(--border2);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue3);
+      text-decoration: none;
+      transition: all .25s;
+    }
+    .footer-contact:hover {
+      background: rgba(37,99,235,.22);
+      box-shadow: 0 0 30px rgba(37,99,235,.3);
+      transform: translateY(-2px);
+    }
+
+    /* ━━━━━━ FLOATING SHAPES ━━━━━━ */
+    .float-ring {
+      position: fixed;
+      border-radius: 50%;
+      border: 1px solid rgba(37,99,235,.18);
+      pointer-events: none;
+      z-index: 0;
+      animation: ringFloat 20s linear infinite;
+    }
+    .float-ring.r1 { width: 500px; height: 500px; top: -100px; left: -200px; animation-duration: 25s; }
+    .float-ring.r2 { width: 350px; height: 350px; top: 30%; right: -100px; animation-duration: 18s; animation-direction: reverse; }
+    .float-ring.r3 { width: 250px; height: 250px; bottom: 10%; left: 5%; animation-duration: 22s; }
+
+    /* ━━━━━━ KEYFRAMES ━━━━━━ */
+    @keyframes auroraFloat {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(40px,-30px) scale(1.08); }
+      66% { transform: translate(-30px,20px) scale(.95); }
+    }
+
+    @keyframes gradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .4; transform: scale(.8); }
+    }
+
+    @keyframes glowPulse {
+      0%,100% { transform: scale(1); opacity: .8; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    @keyframes floatSlow {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(20px); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes ringFloat {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes dropDown {
+      from { opacity: 0; transform: translateY(-10px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(-40px) scale(.93); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ━━━━━━ SCROLLBAR ━━━━━━ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: rgba(59,130,246,.4); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(59,130,246,.7); }
+
+    /* ━━━━━━ RESPONSIVE ━━━━━━ */
+    @media (max-width: 960px) {
+      .cards { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 620px) {
+      .cards { grid-template-columns: 1fr; }
+      .modal-grid { grid-template-columns: 1fr; }
+      .hero { padding: 26px 22px; }
+      .hero-stats { gap: 8px; }
+      .pill-badge.online { display: none; }
+      .footer { padding: 26px 22px; }
+    }
+    @media (max-width: 420px) {
+      .hero-stats { flex-direction: column; }
+      .brand-name { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ━━━ AURORA ━━━ -->
+<div class="aurora" aria-hidden="true">
+  <div class="aurora-blob a"></div>
+  <div class="aurora-blob b"></div>
+  <div class="aurora-blob c"></div>
+  <div class="aurora-blob d"></div>
+</div>
+
+<!-- ━━━ FLOATING RINGS ━━━ -->
+<div class="float-ring r1" aria-hidden="true"></div>
+<div class="float-ring r2" aria-hidden="true"></div>
+<div class="float-ring r3" aria-hidden="true"></div>
+
+<!-- ━━━ PARTICLES ━━━ -->
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+<!-- ━━━ SCAN LINES ━━━ -->
+<div class="scan-lines" aria-hidden="true"></div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━
+     WELCOME MODAL
+━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="welcomeOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-top-line"></div>
+    <div class="modal-glow-tl"></div>
+    <div class="modal-glow-br"></div>
+
+    <div class="modal-head">
+      <div class="modal-title">Nguyen Dinh<br>Share Free System</div>
+      <button class="modal-close" id="closeTopBtn" title="Đóng"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <strong>Chia Sẻ Ứng Dụng Miễn Phí</strong> — <span class="acc">Gian Lận Game Free Fire</span>,
+      <span class="grn">Mượt mà khi chơi game</span>, Giảm giật lag.
+      Tất cả đều hoàn toàn <strong>miễn phí!</strong>
+    </div>
+
+    <div class="modal-grid" style="margin-bottom:12px">
+      <a class="gbtn fb" href="https://www.facebook.com/share/1AQ8VM9zMQ/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <i class="fa-brands fa-facebook-f"></i> Facebook
+      </a>
+      <a class="gbtn zl" href="https://zalo.me/g/kibqud275" target="_blank" rel="noopener">
+        <i class="fa-regular fa-comment-dots"></i> Nhóm Zalo
+      </a>
+    </div>
+    <div class="modal-grid">
+      <button class="gbtn close-1h" id="close1HourBtn"><i class="fa-regular fa-clock"></i> Đóng 1 giờ</button>
+      <button class="gbtn close-now" id="closeNowBtn"><i class="fa-solid fa-check"></i> Đóng ngay</button>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━
+     MAIN CONTENT
+━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-avatar">
+        <img src="https://sf-static.upanhlaylink.com/img/image_2026031445f4eb0408db5d1cafe2d9f503ffadf5.jpg" alt="Logo" />
+      </div>
+      <div>
+        <div class="brand-name">Nguyen Dinh</div>
+        <div class="brand-tag">Share Free System</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="pill-badge online">Online</div>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-label="Mở menu">
+          <i class="fa-solid fa-bars" id="menuIcon"></i>
+        </button>
+        <nav class="menu-panel" id="menuPanel">
+          <a class="menu-item" href="https://www.facebook.com/share/1AQ8VM9zMQ/?mibextid=wwXIfr" target="_blank" rel="noopener">
+            <i class="fa-brands fa-facebook-f"></i> Facebook
+          </a>
+          <a class="menu-item" href="https://zalo.me/g/kibqud275" target="_blank" rel="noopener">
+            <i class="fa-regular fa-comment-dots"></i> Nhóm Zalo
+          </a>
+          <a class="menu-item" href="#apps" id="navApps">
+            <i class="fa-solid fa-mobile-screen-button"></i> Tất Cả App
+          </a>
+          <a class="menu-item" href="tel:0379435045">
+            <i class="fa-solid fa-phone"></i> Liên Hệ Admin
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track" id="ticker">
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>APP BOOST SUPER — FREE 100%</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>AIMLOCK SUPER V2 — MỚI NHẤT</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>AIMLOCK SUPER V1 — ANTIBAND</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>CHEAT FREE FIRE — AN TOÀN</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>ZALO: 0379435045</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>ĐÀO TẠO HACK — WEBSITE — APP</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>APP BOOST SUPER — FREE 100%</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>AIMLOCK SUPER V2 — MỚI NHẤT</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>AIMLOCK SUPER V1 — ANTIBAND</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>CHEAT FREE FIRE — AN TOÀN</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>ZALO: 0379435045</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i>ĐÀO TẠO HACK — WEBSITE — APP</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-line"></div>
+    <div class="hero-glow-a"></div>
+    <div class="hero-glow-b"></div>
+
+    <div class="hero-badge">
+      <i class="fa-solid fa-bolt" style="font-size:10px"></i>
+      Admin giới thiệu — Bản Free nổi bật
+    </div>
+
+    <h1 class="hero-title">
+      Ứng Dụng <span>Can Thiệp Game</span><br>
+      Free Fire — Cheat New Antiband
+    </h1>
+
+    <p class="hero-text">
+      <em class="t1">Admin hỗ trợ nhanh</em>, <em class="t2">chia sẻ bản free hữu ích</em>,
+      <em class="t3">Cheat Game Free Fire</em>, <em class="t4">Đào Tạo Học Viên Hack · Website · App</em>
+      — Hãy kết nối với tôi qua Zalo: <em class="t1">0367328630</em>
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+        <div>
+          <div class="stat-val">3+ App</div>
+          <div class="stat-label">Miễn phí hoàn toàn</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <div class="stat-val">Antiband</div>
+          <div class="stat-label">Bảo mật an toàn</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <div>
+          <div class="stat-val">iOS & Android</div>
+          <div class="stat-label">Đa thiết bị</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-headset"></i></div>
+        <div>
+          <div class="stat-val">24/7 Online</div>
+          <div class="stat-label">Hỗ trợ liên tục</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION LABEL -->
+  <div class="section-label" id="apps">
+    <div class="section-label-line"></div>
+    <span class="section-label-text"><i class="fa-solid fa-layer-group" style="margin-right:7px"></i>Danh sách ứng dụng</span>
+    <div class="section-label-line right"></div>
+  </div>
+
+  <!-- CARDS -->
+  <section class="cards">
+
+    <!-- Card 1 -->
+    <article class="card">
+      <div class="card-top-line"></div>
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://sf-static.upanhlaylink.com/img/image_20260312054cabe60eef3c6b7dae9e43a3c254df.jpg" alt="App Boost Super" loading="lazy" />
+        <div class="card-img-overlay"></div>
+        <div class="card-badge">Boost Super</div>
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">App Boost Super</h2>
+        <div class="card-tags">
+          <span class="tag"><i class="fa-brands fa-android" style="margin-right:4px"></i>Android</span>
+          <span class="tag"><i class="fa-brands fa-apple" style="margin-right:4px"></i>iOS</span>
+          <span class="tag">Free 100%</span>
+        </div>
+        <p class="card-desc">
+          Sử dụng cho thiết bị <span class="c1">Android &amp; iPhone</span>. Tăng tốc game,
+          mượt hơn và <span class="c2">kéo tâm full</span> dễ dàng.
+          <span class="c3">Tải ngay miễn phí!</span>
+        </p>
+        <button class="btn-download v1 redirect-btn" data-link="https://link4m.com/htSsJo">
+          <span class="btn-content"><i class="fa-solid fa-download"></i> Tải Ứng Dụng</span>
+          <span class="btn-loading"><span class="spinner"></span> Đang xử lý…</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="card">
+      <div class="card-top-line"></div>
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://sf-static.upanhlaylink.com/img/image_2026031482830f9eb92e98cc56cb648d2c43592c.jpg" alt="Aimlock V2" loading="lazy" />
+        <div class="card-img-overlay"></div>
+        <div class="card-badge">Aimlock V2</div>
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">Aimlock Super V2</h2>
+        <div class="card-tags">
+          <span class="tag"><i class="fa-brands fa-android" style="margin-right:4px"></i>Android</span>
+          <span class="tag"><i class="fa-brands fa-apple" style="margin-right:4px"></i>iOS</span>
+          <span class="tag">Mới Nhất</span>
+        </div>
+        <p class="card-desc">
+          Phiên bản <span class="c1">V2 mới nhất</span>. Tăng tốc game, kéo tâm full.
+          <span class="c2">Update Anti-Band mới</span>,
+          <span class="c3">tải ngay miễn phí!</span>
+        </p>
+        <button class="btn-download v2 redirect-btn" data-link="https://www.mediafire.com/file/y9af0vaags7paum/AIMLOCK_SUPER_V2.zip/file">
+          <span class="btn-content"><i class="fa-solid fa-download"></i> Tải Ứng Dụng</span>
+          <span class="btn-loading"><span class="spinner"></span> Đang xử lý…</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="card">
+      <div class="card-top-line"></div>
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://sf-static.upanhlaylink.com/img/image_2026031285943fc95823af13f6835a59c3dae68d.jpg" alt="Aimlock V1" loading="lazy" />
+        <div class="card-img-overlay"></div>
+        <div class="card-badge">Aimlock V1</div>
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">Aimlock Super V1</h2>
+        <div class="card-tags">
+          <span class="tag"><i class="fa-brands fa-android" style="margin-right:4px"></i>Android</span>
+          <span class="tag"><i class="fa-brands fa-apple" style="margin-right:4px"></i>iOS</span>
+          <span class="tag">Antiband</span>
+        </div>
+        <p class="card-desc">
+          Cài được trên <span class="c1">tất cả thiết bị</span>. Đã update —
+          <span class="c2">cheat game, kéo tâm full đỏ</span> đơn giản.
+          <span class="c3">Ấn vào nút tải!</span>
+        </p>
+        <button class="btn-download v3 redirect-btn" data-link="https://www.mediafire.com/file/g657hbpuh7fgnf7/AIMLOCK_SUPER_ANDROID_-_IOS.zip/file">
+          <span class="btn-content"><i class="fa-solid fa-download"></i> Tải Ứng Dụng</span>
+          <span class="btn-loading"><span class="spinner"></span> Đang xử lý…</span>
+        </button>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-title">Liên hệ Admin</div>
+    <p class="footer-text">
+      Cần hỗ trợ, mua key hoặc muốn đào tạo Hack · Website · App?<br>
+      Kết nối trực tiếp với Nguyen Dinh qua Zalo hoặc Facebook.
+    </p>
+    <a class="footer-contact" href="https://zalo.me/0367328630" target="_blank" rel="noopener">
+      <i class="fa-solid fa-phone-flip"></i> Zalo: 0367328630
+    </a>
+  </footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PARTICLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+(function() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], mouse = { x: null, y: null };
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); init(); });
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+  const COLORS = ['#2563eb','#3b82f6','#60a5fa','#06b6d4','#22d3ee','#4f46e5','#818cf8'];
+
+  class P {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.r = Math.random() * 1.6 + 0.3;
+      this.vx = (Math.random() - .5) * .45;
+      this.vy = (Math.random() - .5) * .45;
+      this.alpha = Math.random() * .55 + .1;
+      this.da = (Math.random() - .5) * .003;
+      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    }
+    update() {
+      if (mouse.x !== null) {
+        const dx = this.x - mouse.x, dy = this.y - mouse.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 120) {
+          const angle = Math.atan2(dy, dx);
+          this.vx += Math.cos(angle) * .02;
+          this.vy += Math.sin(angle) * .02;
+        }
+      }
+      this.x += this.vx; this.y += this.vy;
+      this.alpha += this.da;
+      if (this.alpha < .05 || this.alpha > .7) this.da *= -1;
+      if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      ctx.shadowBlur = 7;
+      ctx.shadowColor = this.color;
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function init() {
+    particles = [];
+    const count = Math.min(160, Math.floor(W * H / 7500));
+    for (let i = 0; i < count; i++) particles.push(new P());
+  }
+
+  function connect() {
+    const MAX = 110;
+    for (let a = 0; a < particles.length; a++) {
+      for (let b = a + 1; b < particles.length; b++) {
+        const dx = particles[a].x - particles[b].x;
+        const dy = particles[a].y - particles[b].y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if (d < MAX) {
+          ctx.save();
+          ctx.globalAlpha = (1 - d / MAX) * .12;
+          ctx.strokeStyle = '#3b82f6';
+          ctx.lineWidth = .7;
+          ctx.beginPath();
+          ctx.moveTo(particles[a].x, particles[a].y);
+          ctx.lineTo(particles[b].x, particles[b].y);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    connect();
+    requestAnimationFrame(loop);
+  }
+
+  init();
+  loop();
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   MENU
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const menuBtn   = document.getElementById('menuBtn');
+const menuPanel = document.getElementById('menuPanel');
+const menuIcon  = document.getElementById('menuIcon');
+const navApps   = document.getElementById('navApps');
+
+function toggleMenu(force) {
+  const open = typeof force === 'boolean' ? force : !menuPanel.classList.contains('show');
+  menuPanel.classList.toggle('show', open);
+  menuIcon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+}
+
+menuBtn.addEventListener('click', () => toggleMenu());
+document.addEventListener('click', e => {
+  if (!menuPanel.contains(e.target) && !menuBtn.contains(e.target)) toggleMenu(false);
+});
+navApps && navApps.addEventListener('click', () => toggleMenu(false));
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   MODAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const overlay = document.getElementById('welcomeOverlay');
+
+function closeModal() { overlay.classList.remove('show'); }
+
+function showModal() {
+  const until = Number(localStorage.getItem('hideModalUntil') || '0');
+  if (Date.now() < until) return;
+  overlay.classList.add('show');
+}
+
+document.getElementById('closeTopBtn').addEventListener('click', closeModal);
+document.getElementById('closeNowBtn').addEventListener('click', closeModal);
+document.getElementById('close1HourBtn').addEventListener('click', () => {
+  localStorage.setItem('hideModalUntil', String(Date.now() + 3600000));
+  closeModal();
+});
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); toggleMenu(false); }
+});
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DOWNLOAD BUTTONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+document.querySelectorAll('.redirect-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.classList.contains('loading')) return;
+    btn.classList.add('loading');
+    btn.disabled = true;
+    setTimeout(() => { window.location.href = btn.dataset.link; }, 1300);
+  });
+});
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SCROLL REVEAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.style.opacity = '1';
+      en.target.style.transform = 'translateY(0)';
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: .1 });
+
+document.querySelectorAll('.stat-card, .footer').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(25px)';
+  el.style.transition = 'opacity .6s ease, transform .6s ease';
+  io.observe(el);
+});
+
+/* INIT */
+showModal();
+</script>
+</body>
+</html>
